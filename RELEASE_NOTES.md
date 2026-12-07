@@ -31,7 +31,7 @@
 
 ## 验证结果
 
-`python3 scripts/validate-skill/validate.py`：**PASS=n FAIL=0 BLOCKED=m NOT_TESTED=k**（21 项；具体数值见 `tests/VALIDATION_REPORT.md`）。
+`python3 scripts/validate-skill/validate.py`：**PASS=15 FAIL=0 BLOCKED=3 NOT_TESTED=2 NOT_APPLICABLE=1**（21 项；具体数值见 `tests/VALIDATION_REPORT.md`）。
 
 - 真实通过：frontmatter、manifest（含 `native_skill_runtime:false`/`ai_execution:not_enabled` 硬断言）、五处版本一致（2.0.0）、本地引用、12 个 runbook 章节、全包 SHA256 + dist、高风险门禁、结构、路由精简、四模板 + change record、schema、10 场景、备份成功 vs 恢复成功、变更管理八字段、兼容性矩阵 + checker。
 - BLOCKED / NOT_TESTED：shellcheck、历史拓扑复核、明文 http 复核、Windows runner、运行时、场景验收。
