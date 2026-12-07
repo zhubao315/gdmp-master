@@ -431,10 +431,106 @@ def check_convention():
            "results distinguish structural checks from business validation; BLOCKED/NOT_TESTED never reported as PASS")
 
 
+def check_v2_structure():
+    required = ["skills", "audit", "references", "runbooks", "scripts", "tests",
+                "schemas", "examples", "deploy"]
+    missing = [d for d in required if not os.path.isdir(path(d))]
+    record(15, "v2 directory structure", "FAIL" if missing else "PASS",
+           "missing: " + ", ".join(missing) if missing else "all 9 directories present")
+
+
+def check_skill_router():
+    text = read("SKILL.md")
+    lines = len(text.splitlines())
+    ips = re.findall(r"\b(?:\d{1,3}\.){3}\d{1,3}\b", text)
+    cards = len(re.findall(r"skills/[a-z-]+\.md", text))
+    problems = []
+    if lines > 90:
+        problems.append("SKILL.md too long ({0} lines)".format(lines))
+    if ips:
+        problems.append("address literals in SKILL.md")
+    if cards < 8:
+        problems.append("module router table missing cards ({0})".format(cards))
+    record(16, "SKILL.md router leanness", "FAIL" if problems else "PASS",
+           "; ".join(problems) if problems else
+           "{0} lines, {1} module cards, no address literals".format(lines, cards))
+
+
+def check_templates_and_schemas():
+    code, out = run_cmd([sys.executable, path("scripts/templates/check.py")], cwd=ROOT)
+    problems = [] if code == 0 else [out[:200]]
+    schema = os.path.join(ROOT, "schemas", "artifacts.schema.json")
+    if os.path.exists(schema):
+        doc = json.loads(open(schema, encoding="utf-8").read())
+        required_defs = ["applicationInventoryEntry", "componentRegistryEntry", "compatibilityReport",
+                         "migrationSafetyChecklist", "changeRecord", "scenarioResult", "backupVerification"]
+        missing = [d for d in required_defs if d not in doc.get("$defs", {})]
+        if missing:
+            problems.append("schema missing defs: " + ", ".join(missing))
+        for key in ("native_skill_runtime", "ai_execution"):
+            if key in json.dumps(doc.get("properties", {})):
+                problems.append("AI runtime field leaked into schema: " + key)
+    else:
+        problems.append("schemas/artifacts.schema.json missing")
+    record(17, "Governance templates + schemas", "FAIL" if problems else "PASS",
+           "; ".join(problems) if problems else
+           "4 templates + change record + 7 schema defs OK (structure only)")
+
+
+def check_scenario_suite():
+    ids = ["SC-{0:02d}".format(i) for i in range(1, 11)]
+    runbook = read("runbooks/simulation-scenarios.md")
+    table = read("tests/scenarios/simulation-cases.md")
+    missing = [i for i in ids if i not in runbook or i not in table]
+    parts = ["模拟", "预期检测结果", "诊断过程", "恢复方法", "验收证据"]
+    missing_parts = [p for p in parts if p not in runbook]
+    problems = []
+    if missing:
+        problems.append("missing scenarios: " + ", ".join(missing))
+    if missing_parts:
+        problems.append("missing five-part columns: " + ", ".join(missing_parts))
+    if table.count("NOT_TESTED") < len(ids):
+        problems.append("not all scenarios marked NOT_TESTED in status table")
+    record(18, "Ten simulation scenarios", "FAIL" if problems else "PASS",
+           "; ".join(problems) if problems else "10 scenarios, five-part structure, all NOT_TESTED")
+
+
+def check_backup_restore_split():
+    text = read("references/backup-restore.md") + read("runbooks/backup-restore-drill.md") + read("examples/backup-dr-plan.md")
+    required = ["备份成功", "恢复成功", "RPO", "RTO", "backup_status", "restore_status"]
+    missing = [k for k in required if k not in text]
+    record(19, "Backup success vs restore success", "FAIL" if missing else "PASS",
+           "missing: " + ", ".join(missing) if missing else "backup/restore split, RPO/RTO, dual status")
+
+
+def check_change_management():
+    text = read("examples/change-record.md")
+    required = ["变更原因", "影响范围", "风险等级", "审批人", "备份状态", "预演结果", "执行结果", "回滚结果"]
+    missing = [k for k in required if k not in text]
+    record(20, "Change management fields", "FAIL" if missing else "PASS",
+           "missing: " + ", ".join(missing) if missing else "8 change fields present")
+
+
+def check_compatibility_tooling():
+    script = path("scripts/compat/check.py")
+    matrix = read("examples/compatibility-matrix.md") + read("examples/compatibility-report.md")
+    required_areas = ["平台版本", "JDK", "Spring Boot", "数据库", "应用", "组件", "工作流", "数据模型", "权限", "第三方"]
+    problems = [k for k in required_areas if k not in matrix]
+    if not os.path.exists(script):
+        problems.append("scripts/compat/check.py missing")
+    if "GO" not in matrix or "NO-GO" not in matrix:
+        problems.append("GO/NO-GO recommendation missing")
+    record(21, "Compatibility matrix + checker", "FAIL" if problems else "PASS",
+           "; ".join(problems) if problems else "matrix template, report template, checker, GO/NO-GO")
+
+
 CHECKS = [
     check_frontmatter, check_manifest, check_links, check_runbooks, check_scripts,
     check_secrets, check_urls, check_install, check_checksums, check_platform_paths,
     check_high_risk, check_routing, check_scenarios, check_convention,
+    check_v2_structure, check_skill_router, check_templates_and_schemas,
+    check_scenario_suite, check_backup_restore_split, check_change_management,
+    check_compatibility_tooling,
 ]
 
 

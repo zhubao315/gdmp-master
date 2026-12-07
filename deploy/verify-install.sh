@@ -7,9 +7,9 @@ VER="$(tr -d '[:space:]' < "$ROOT/VERSION")"
 DEST="$HOME_DIR/$VER"
 
 [ -f "$DEST/SKILL.md" ] || { echo "NOT INSTALLED" >&2; exit 1; }
-for item in SKILL.md manifest.yaml ENGINEERING_STANDARDS.md CAPABILITY_MATRIX.md references runbooks audit; do
+for item in SKILL.md manifest.yaml ENGINEERING_STANDARDS.md CAPABILITY_MATRIX.md references runbooks audit skills schemas examples scripts; do
   if [ -d "$ROOT/$item" ]; then
-    diff -r -q "$ROOT/$item" "$DEST/$item" >/dev/null || { echo "content mismatch: $item" >&2; exit 1; }
+    diff -r -q -x __pycache__ -x '*.pyc' "$ROOT/$item" "$DEST/$item" >/dev/null || { echo "content mismatch: $item" >&2; exit 1; }
   else
     cmp -s "$ROOT/$item" "$DEST/$item" || { echo "content mismatch: $item" >&2; exit 1; }
   fi

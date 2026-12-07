@@ -1,4 +1,4 @@
-name: skill validation (gdmp-master)
+name: skill validation (gdmp-master v2)
 on: [push, pull_request, workflow_dispatch]
 permissions:
   contents: read
@@ -12,7 +12,7 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: '20' }
       - name: Install validator dependency
-        run: pip install pyyaml
+        run: pip install pyyaml jsonschema
       - name: Hard runtime boundary assertions
         run: |
           python3 - <<'PY'
@@ -21,14 +21,25 @@ jobs:
           r = m['runtime']
           assert r['native_skill_runtime'] is False, 'native_skill_runtime must be false'
           assert r['ai_execution'] == 'not_enabled', 'ai_execution must be not_enabled'
+          assert m.get('v2', {}).get('must_remain') == ['native_skill_runtime: false', 'ai_execution: not_enabled']
           print('PASS: GDMP has no AI Skill Runtime; AI execution not enabled')
           PY
-      - name: Unified validation framework (14 checks)
+      - name: Unified validation framework (21 checks)
         run: python3 scripts/validate-skill/validate.py
       - name: Compatibility matrix and boundary
         run: python3 tests/compatibility/test_compatibility.py
       - name: Structure quick check (legacy entrypoint)
         run: python3 tests/structure/test_structure.py
+      - name: Governance templates
+        run: python3 scripts/templates/check.py
+      - name: Artifact schema validation
+        run: python3 scripts/schemas/validate_artifacts.py
+      - name: Automation checks smoke
+        run: |
+          python3 scripts/platform_baseline/collect.py > /dev/null
+          python3 scripts/db_health/collect.py > /dev/null
+          python3 scripts/backup/verify.py
+          python3 scripts/compat/check.py
       - name: ShellCheck (non-blocking if unavailable)
         run: |
           if command -v shellcheck >/dev/null 2>&1; then

@@ -14,8 +14,11 @@ fi
 
 DEST="$HOME_DIR/$VER"
 mkdir -p "$DEST"
-cp -R "$ROOT/references" "$ROOT/runbooks" "$ROOT/audit" "$ROOT/SKILL.md" "$ROOT/manifest.yaml" \
+cp -R "$ROOT/references" "$ROOT/runbooks" "$ROOT/audit" "$ROOT/skills" "$ROOT/schemas" \
+      "$ROOT/examples" "$ROOT/SKILL.md" "$ROOT/manifest.yaml" \
       "$ROOT/ENGINEERING_STANDARDS.md" "$ROOT/CAPABILITY_MATRIX.md" "$DEST/"
+mkdir -p "$DEST/scripts"
+( cd "$ROOT/scripts" && tar --exclude='__pycache__' --exclude='*.pyc' -cf - . ) | ( cd "$DEST/scripts" && tar -xf - )
 printf '{"name":"gdmp-master","version":"%s","installed_at":"%s","path":"%s","ai_execution":"not_enabled","native_skill_runtime":false}\n' \
   "$VER" "$(date -Is)" "$DEST" > "$HOME_DIR/install-registry.json"
 echo "installed knowledge package: $DEST"
