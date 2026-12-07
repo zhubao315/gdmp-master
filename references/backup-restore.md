@@ -36,3 +36,10 @@
 - 备份文件含敏感数据，按交付文档保管；密码不在公开文档明文记录。
 - 知识包自身带 VERSION / manifest / SHA256，安装即校验后放目录并登记版本；**安装 ≠ AI 执行**，执行能力未启用 / 受阻。
 - 所有恢复动作须审批 + dry-run；DB 与 App 回滚分离，完成后复盘更新知识库。
+
+## 6 Backup & Disaster Recovery 规范（v2.0）
+- **备份成功 ≠ 恢复成功**：备份介质 SHA256 可校验（`scripts/backup/verify.py`），恢复成功必须经恢复演练 + 恢复验证，二者分别记录 `backup_status` / `restore_status`。
+- **RPO / RTO**：目标值由业务确认（ASSUMED）；实测值来自恢复演练（NOT_TESTED 直到执行）；不得填造。
+- **灾备**：冗余拓扑、第二副本、故障切换演练、共享依赖（DB/MQ/Hazelcast/文件存储）恢复顺序；灾备方案见 `examples/backup-dr-plan.md`。
+- **恢复演练与验证**：`runbooks/backup-restore-drill.md` + `runbooks/simulation-scenarios.md` SC-10。
+- **恢复验证**：登录、关键应用、组件、流程、权限、报表、附件、历史应用、错误码、`GdmpTableMigrate` 对齐、手工索引重建、`t_sys_config.app_to_logon_pic`、`currentSysTime`。
