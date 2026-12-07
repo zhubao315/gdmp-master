@@ -1,6 +1,38 @@
 name: gdmp-master
 skill_version: 1.1.0
 standards: ENGINEERING_STANDARDS.md
+skills_index: skills/
+schema: schemas/artifacts.schema.json
+
+v2:
+  structure: [skills, audit, references, runbooks, scripts, tests, schemas, examples, deploy]
+  modules:
+    - platform-architecture
+    - application-lifecycle
+    - designer-component
+    - workflow-engineering
+    - data-engineering
+    - integration-engineering
+    - upgrade-compatibility
+    - backup-dr
+  governance_templates:
+    - examples/application-inventory.md
+    - examples/component-registry.md
+    - examples/compatibility-matrix.md
+    - examples/migration-safety-checklist.md
+  change_management: examples/change-record.md
+  compatibility_report: examples/compatibility-report.md
+  scenario_suite: runbooks/simulation-scenarios.md
+  scenario_status: tests/scenarios/simulation-cases.md
+  automation_scripts:
+    - scripts/platform_baseline/collect.py
+    - scripts/templates/check.py
+    - scripts/db_health/collect.py
+    - scripts/compat/check.py
+    - scripts/backup/verify.py
+    - scripts/schemas/validate_artifacts.py
+  skill_entry_is_router: true
+  must_remain: ["native_skill_runtime: false", "ai_execution: not_enabled"]
 
 # 六态证据口径（唯一标准见 ENGINEERING_STANDARDS.md §1）
 evidence_statuses:
