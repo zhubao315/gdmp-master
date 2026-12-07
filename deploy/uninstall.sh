@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # 卸载 gdmp-master 知识包；带路径护栏与 --dry-run。不触碰任何 GDMP 生产资产。
+# 高风险操作门禁：卸载前须审批；先备份或登记当前安装；先 --dry-run 预演；仅删除本知识包目录。
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 HOME_DIR="${GDMP_KNOWLEDGE_HOME:-$ROOT/.installed}"

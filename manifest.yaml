@@ -42,6 +42,13 @@ runtime:
   install_form: versioned-ops-knowledge-package
   ai_execution: not_enabled
 
+constraints:
+  production_readonly_by_default: true
+  credentials_from_env_only: true
+  no_secret_storage: true
+  db_and_app_rollback_are_separate: true
+  install_does_not_enable_ai_execution: true
+
 validation:
   status: knowledge_package_installed
   verified_at: "2026-11-24"
