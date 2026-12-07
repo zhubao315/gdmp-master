@@ -13,6 +13,13 @@ function targets() {
   const env = process.env.OPENCODE_SKILLS_DIR || process.env.OINK_SKILLS_DIR;
   return env ? [env] : [path.join(os.homedir(), '.config', 'opencode', 'skills'), path.join(process.cwd(), '.opencode', 'skills')];
 }
+function safeDir(d) {
+  const p = path.resolve(d);
+  if (!p || p === path.parse(p).root || p === os.homedir()) return null;
+  const base = path.basename(p);
+  if (!base || base === '.' || base === '..') return null;
+  return p;
+}
 function check() {
   if (!fs.existsSync(path.join(src, 'SKILL.md'))) throw new Error('SKILL.md missing in package');
   const txt = fs.readFileSync(path.join(src, 'SKILL.md'), 'utf8');
@@ -30,13 +37,19 @@ function copyDir(a, b) {
 function main() {
   check();
   if (process.argv.includes('--check-only')) { console.log('gdmp-master: package OK (knowledge package; AI execution NOT enabled)'); return; }
-  const dests = targets();
+  const dests = targets().map(safeDir).filter(Boolean);
+  if (!dests.length) throw new Error('no safe skills directory resolved');
   if (process.argv.includes('--uninstall')) {
-    for (const d of dests) { const t = path.join(d, 'gdmp-master'); if (fs.existsSync(t)) { fs.rmSync(t, { recursive: true, force: true }); console.log('removed', t); } }
+    for (const d of dests) {
+      const t = path.join(d, 'gdmp-master');
+      if (path.basename(t) !== 'gdmp-master') throw new Error('unsafe uninstall target');
+      if (fs.existsSync(t)) { fs.rmSync(t, { recursive: true, force: true }); console.log('removed', t); }
+    }
     return;
   }
   const dir = dests.find(d => fs.existsSync(d)) || dests[0];
   const target = path.join(dir, 'gdmp-master');
+  if (process.argv.includes('--dry-run')) { console.log('DRY-RUN: would install to', target); return; }
   copyDir(src, target);
   console.log('installed gdmp-master KNOWLEDGE PACKAGE ->', target);
   console.log('NOTE: GDMP has no AI Skill runtime; files installed != AI execution enabled.');
