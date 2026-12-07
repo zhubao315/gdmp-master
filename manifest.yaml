@@ -1,5 +1,21 @@
 name: gdmp-master
 skill_version: 1.0.0
+standards: ENGINEERING_STANDARDS.md
+
+# 六态证据口径（唯一标准见 ENGINEERING_STANDARDS.md §1）
+evidence_statuses:
+  - VERIFIED
+  - CODE_DERIVED
+  - DOCUMENTED
+  - ASSUMED
+  - PENDING
+  - NOT_APPLICABLE
+evidence_status_aliases:
+  已验证: VERIFIED
+  文档推导: DOCUMENTED
+  配置实测推导: CODE_DERIVED
+  待确认: PENDING
+  不适用: NOT_APPLICABLE
 
 target:
   platform: gdmp
@@ -17,7 +33,8 @@ compatibility:
 source:
   repository: https://github.com/zhubao315/gdmp-master.git
   repository_scope: documentation-only（无产品后端源码）
-  commit: 3b592e9b6b7c849ffdbac9c5690ad66c1f114e58
+  audited_doc_commit: 3b592e9b6b7c849ffdbac9c5690ad66c1f114e58
+  skill_revision: managed-by-git-tag
 
 runtime:
   native_skill_runtime: false
@@ -33,3 +50,102 @@ validation:
   install: "PASS - SHA256 verified, installed to .installed/1.0.0, read-back byte-identical"
   runtime_invocation: "NOT APPLICABLE - GDMP has no AI Skill runtime (ai_execution: not_enabled)"
   remaining: "取得 GDMP 后台/宿主机授权后补充运行时功能核实与容量基线"
+
+fde_context:
+  facts:
+    - "9191 is a Hugo doc site, not the product backend (audit/gdmp-platform-audit.md)"
+    - "Product commit 31e1f537 observed via HTTP; no version string identified (manifest.target)"
+    - "WAR contains no ai-agent/mcp/skill/llm/vector/embedding components (audit/gdmp-skill-runtime-audit.md)"
+  decisions:
+    - "This is a versioned ops knowledge package; installation never registers an AI runtime"
+    - "DB rollback and application rollback are separate plans and are not assumed reversible"
+    - "AI-Agent platform belongs to a different skill package; do not absorb its responsibilities"
+  evidence_boundary:
+    - "No product backend source: no source-level Diff/CI claim"
+    - "No product backend/host credentials: runtime and capacity items stay PENDING"
+    - "AI execution is NOT_APPLICABLE (no Skill Runtime), never reported as PASS"
+
+evidence_ledger:
+  - id: EV-GDMP-20261124-01
+    claim: "GDMP has no native AI Agent/Skill Runtime"
+    status: VERIFIED
+    evidence: ["audit/gdmp-skill-runtime-audit.md:3-6"]
+    captured_at: "2026-11-24"
+    review_by: "on new AI/MCP component evidence"
+    owner: platform-ops
+    confidence: high
+  - id: EV-GDMP-20261124-02
+    claim: "9191 is a doc site; product endpoints are 192.168.1.32:8080 / 219.142.87.231:3280"
+    status: VERIFIED
+    evidence: ["audit/gdmp-platform-audit.md:6-7"]
+    captured_at: "2026-11-24"
+    review_by: "on endpoint change"
+    owner: platform-ops
+    confidence: high
+  - id: EV-GDMP-20261124-03
+    claim: "Historical applications/components/workflows are compatible after upgrade"
+    status: PENDING
+    evidence: ["audit/gdmp-risk-register.md:10"]
+    captured_at: "2026-11-24"
+    review_by: "before any production upgrade"
+    owner: platform-ops
+    confidence: low
+  - id: EV-GDMP-20261124-04
+    claim: "AI skill invocation and routing tests"
+    status: NOT_APPLICABLE
+    evidence: ["audit/gdmp-skill-runtime-audit.md:6", "manifest.yaml:runtime"]
+    captured_at: "2026-11-24"
+    review_by: "if a Skill Runtime is discovered"
+    owner: platform-ops
+    confidence: high
+
+risk_classification:
+  scale: [HIGH, MEDIUM, LOW]
+  high: "irreversible / production data or availability / upgrade compatibility unknown (upgrade, WAR publish, volume deletion, DDL/DML, MQ purge)"
+  medium: "reversible config or local change (datasource/component config, container restart, index change)"
+  low: "read-only probe and diagnosis (HTTP, logs, jstack/jstat, config snapshot)"
+  register: audit/gdmp-risk-register.md
+
+approval_policy:
+  production_default: read-only
+  require_approval_for: [HIGH, MEDIUM]
+  artifacts: [change-ticket, backup-of-app-and-db, dry-run, rollback-point, acceptance-record]
+  record_location: "runbooks/* §11 记录和验证"
+  automation_may_escalate_privilege: false
+  knowledge_package_install_does_not_grant_permission: true
+
+compatibility_matrix:
+  - skill_version: "1.0.0"
+    platform_coordinate: "commit 31e1f537 (2026-09-02)"
+    status: DOCUMENTED
+    evidence: "audit/gdmp-platform-audit.md:7; install-verification.md"
+    notes: "HTTP reachability verified; runtime compatibility not verified"
+  - skill_version: "1.1.0"
+    platform_coordinate: "commit 31e1f537 (2026-09-02)"
+    status: DOCUMENTED
+    evidence: "same documented baseline; engineering standards and governance added"
+    notes: "no AI execution capability added; runtime items still PENDING"
+  - skill_version: "any"
+    platform_coordinate: "other"
+    status: PENDING
+    evidence: "no evidence collected"
+    notes: "high-risk operations prohibited before verification"
+
+validation_framework:
+  entrypoint: "python3 scripts/validate-skill/validate.py"
+  results: [PASS, FAIL, BLOCKED, NOT_TESTED, NOT_APPLICABLE]
+  convention: "static structure PASS is not business validation PASS"
+  checks: 14
+  report: tests/VALIDATION_REPORT.md
+  not_applicable: "Agent routing/invocation tests (no Skill Runtime)"
+
+release_governance:
+  versioning: Semantic Versioning
+  changelog: CHANGELOG.md
+  release_notes: RELEASE_NOTES.md
+  checksums: dist/SHA256SUMS
+  historical_tag: skill-v1.0.0
+  ci: .github/workflows/test.yml
+  pre_release_security_audit: RELEASE_NOTES.md#安全审计
+  rollback: "runbooks/install.md + deploy/uninstall.sh (knowledge package only)"
+  must_remain: ["native_skill_runtime: false", "ai_execution: not_enabled"]

@@ -22,7 +22,7 @@ GDMP 平台的专业运维**知识包**：提供架构事实、资源评估方�
 
 ## 4. 工作原则
 
-1. 证据优先：先读 `audit/`，结论标注「已验证 / 文档推导 / 待确认 / 不适用」。
+1. 证据优先：先读 `audit/`；结论按 `ENGINEERING_STANDARDS.md` §1 标注六态之一 `VERIFIED / CODE_DERIVED / DOCUMENTED / ASSUMED / PENDING / NOT_APPLICABLE`（兼容旧中文口径：已验证/文档推导/待确认/不适用）。`PENDING` 不得作为操作依据；AI 执行相关检查一律 `NOT_APPLICABLE`，不得写成 PASS。
 2. 不宣称 AI 执行：本包只能被人或外部 Agent 作为知识参考，GDMP 不会自动加载它。
 3. 生产只读：任何启停、发布、迁移、配置变更需审批；先 dry-run、先备份。
 4. DB 与应用回滚分离：不得默认旧代码能直接访问新数据结构。
@@ -57,4 +57,11 @@ GDMP 平台的专业运维**知识包**：提供架构事实、资源评估方�
 
 ## 11. 安装形态
 
-`deploy/install.sh` 做版本化知识包安装：校验 SHA256 → 写入 `GDMP_KNOWLEDGE_HOME`（默认 `/oc/gdmp-site/gdmp-master/.installed/<version>`）→ 生成安装登记。它**不注册任何 AI 运行时**。
+`deploy/install.sh` 做版本化知识包安装：校验全包 SHA256 → 写入 `GDMP_KNOWLEDGE_HOME`（默认相对仓库的 `.installed/<version>`，可由环境变量覆盖）→ 生成安装登记。它**不注册任何 AI 运行时**。
+
+## 12. 工程标准与能力模块
+
+- 统一标准：`ENGINEERING_STANDARDS.md`（证据账本、FDE 上下文、Runbook Schema、风险分类、人工审批、兼容性矩阵、验证框架、发布治理）。机器可读字段见 `manifest.yaml`。
+- 能力模块索引（模块 → 证据要求 → 参考 → runbook → 门禁 → 测试 → 验收）见 `CAPABILITY_MATRIX.md`；新增应用资产清单、依赖关系、健康度、发布风险评估、升级兼容性报告、数据库变更安全检查、GO/NO-GO 决策机制。
+- 强化边界：`native_skill_runtime: false` 与 `ai_execution: not_enabled` 为硬性断言，CI 每次校验；任何"AI 已加载/已执行"表述都禁止。
+- 所有验证结果使用 `PASS / FAIL / BLOCKED / NOT_TESTED / NOT_APPLICABLE`；Agent 路由/调用测试为 `NOT_APPLICABLE`，场景测试为 `NOT_TESTED`（需后台/DB 授权）。验证报告见 `tests/VALIDATION_REPORT.md`。
