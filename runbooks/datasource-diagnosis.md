@@ -4,7 +4,7 @@
 > 生产默认只读；诊断以查询为主，改配置/DDL 须审批、dry-run、备份；DB 与应用回滚分开。证据状态：已验证 / 文档推导 / 待确认 / 不适用。
 
 ## 1 适用版本
-- 知识包 `gdmp-master 1.0.0`（VERSION/manifest，已验证）。
+- 知识包 `gdmp-master 2.0.0`（VERSION/manifest，已验证）。
 - 平台：观测 commit `31e1f537…`（2026-09-02）；具体版本号**待确认**。
 - 数据库（已验证）：主库 PostgreSQL 16.16（`postgres:16.16-alpine` 容器，卷如 `gdmp_pg2`/`gdmp_pg3`）；驱动 PostgreSQL 42.7.3，另有 MySQL 8.2.0 / Oracle ojdbc8 / 人大金仓 8.6.0 / 达梦 8.1.3.140 / 瀚高 / MongoDB 3.4.3（WAR 实测，多库支持）。
 - 连接池（已验证）：Druid 1.2.28；ORM nutz 1.r.69。

@@ -4,7 +4,7 @@
 > 本手册**默认全程只读**，不执行任何变更；如需处置，转对应 runbook 并先审批。证据状态：已验证 / 文档推导 / 待确认 / 不适用。
 
 ## 1 适用版本
-- 知识包 `gdmp-master 1.0.0`（VERSION/manifest，已验证）。
+- 知识包 `gdmp-master 2.0.0`（VERSION/manifest，已验证）。
 - 平台：观测 commit `31e1f537…`（2026-09-02）；具体版本号**待确认**。
 - 栈（WAR 实测，已验证）：Spring Boot 1.5.22、Spring Security 4.2.13、nutz 1.r.69、Druid 1.2.28、Hazelcast 3.12.13、Quartz 2.3.2、ActiveMQ 5.16.8、PostgreSQL 16.16、Tomcat 9 / JDK8。
 - 验证端点：`/cms/v1/system/logo/currentSysTime` 返回 `{"status":"success"}`（192.168.0.57 部署记录，已验证）。

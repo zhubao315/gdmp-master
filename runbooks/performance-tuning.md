@@ -4,7 +4,7 @@
 > 生产默认只读；先取证后调参，任何配置/JVM/索引变更须审批（`<审批单号>`）、dry-run、备份；DB 与应用回滚分开。证据状态：已验证 / 文档推导 / 待确认 / 不适用。
 
 ## 1 适用版本
-- 知识包 `gdmp-master 1.0.0`（VERSION/manifest，已验证）。
+- 知识包 `gdmp-master 2.0.0`（VERSION/manifest，已验证）。
 - 平台：观测 commit `31e1f537…`（2026-09-02）；版本号**待确认**。
 - 栈（WAR 实测，已验证）：Spring Boot 1.5.22、Druid 1.2.28、Hazelcast 3.12.13、Quartz 2.3.2、ActiveMQ 5.16.8、PostgreSQL 16.16、Tomcat 9 / JDK8 Corretto。
 - 调优依据（已文档验证）：`ops-reference/troubleshooting`（CPU/内存）、`ops-reference/config`（setenv.sh、Tomcat、Druid、Quartz、Hazelcast）、`ops-reference/database`（索引）。

@@ -4,7 +4,7 @@
 > 生产默认只读；备份之外的一切变更须审批（`<审批单号>`）、先 dry-run、**不可逆操作前先备份**；**DB 迁移与应用回滚分开制定**（R7）。证据状态：已验证 / 文档推导 / 待确认 / 不适用。
 
 ## 1 适用版本
-- 知识包 `gdmp-master 1.0.0`（VERSION/manifest，已验证）。
+- 知识包 `gdmp-master 2.0.0`（VERSION/manifest，已验证）。
 - 平台：观测 commit `31e1f537…`（2026-09-02）；版本号**待确认**。
 - 主库 PostgreSQL 16.16（容器，卷 `gdmp_pg2`/`gdmp_pg3`，驱动 42.7.3）；另有 MongoDB 备份脚本（数据库运维文档，已文档验证）。
 - 自动迁移机制（数据库运维文档源码视角，已文档验证）：应用启动时 `GdmpTableMigrate` 扫描 `com.yr` 下 `@Table` 实体，已存在则 `Daos.migration` 幂等 ALTER 补列、缺失则 `dao.create`，日志记 `Synchroning to database table:`。

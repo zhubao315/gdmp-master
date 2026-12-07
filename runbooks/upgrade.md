@@ -4,7 +4,7 @@
 > 生产默认只读；升级属高风险变更，须审批（`<审批单号>`）、dry-run、全量备份；**升级必须验证历史应用/组件/流程兼容性（R6）**，**DB 迁移与应用回滚分开制定（R7）**。证据状态：已验证 / 文档推导 / 待确认 / 不适用。
 
 ## 1 适用版本
-- 知识包 `gdmp-master 1.0.0`（VERSION/manifest，已验证）。
+- 知识包 `gdmp-master 2.0.0`（VERSION/manifest，已验证）。
 - 当前平台基线：观测 commit `31e1f537…`（2026-09-02）；`manifest.yaml` 明确“未识别具体平台版本号”→ 升级前后均须以 commit-hash + 现场台账标识，**版本号待确认**。
 - 已知 WAR 介质（已验证本地存在）：`/data/gdmp/AI_ROOT_20260902.war`、`/data/gdmp/AI_ROOT_20261117.war`（407MB）；技能示例 `AI_ROOT_20260824.war`。
 - 组件基线（1117 实测，已验证）：Spring Boot 1.5.22、Spring Security 4.2.13、nutz 1.r.69、Druid 1.2.28、Hazelcast 3.12.13、Quartz 2.3.2、Groovy 2.5.23、fastjson2 2.0.66、ActiveMQ 5.16.8；0902 基线为 fastjson2 2.0.64、hutool 5.8.47（差异已验证）。

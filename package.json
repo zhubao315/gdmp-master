@@ -1,6 +1,6 @@
 {
   "name": "@zhubao315/gdmp-master",
-  "version": "1.1.0",
+  "version": "2.0.0",
   "description": "GDMP 无代码平台版本化运维知识包（无 AI Skill Runtime，知识包≠AI 执行）",
   "bin": {
     "gdmp-master": "bin/install.js"

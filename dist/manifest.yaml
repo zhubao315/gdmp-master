@@ -1,6 +1,38 @@
 name: gdmp-master
-skill_version: 1.1.0
+skill_version: 2.0.0
 standards: ENGINEERING_STANDARDS.md
+skills_index: skills/
+schema: schemas/artifacts.schema.json
+
+v2:
+  structure: [skills, audit, references, runbooks, scripts, tests, schemas, examples, deploy]
+  modules:
+    - platform-architecture
+    - application-lifecycle
+    - designer-component
+    - workflow-engineering
+    - data-engineering
+    - integration-engineering
+    - upgrade-compatibility
+    - backup-dr
+  governance_templates:
+    - examples/application-inventory.md
+    - examples/component-registry.md
+    - examples/compatibility-matrix.md
+    - examples/migration-safety-checklist.md
+  change_management: examples/change-record.md
+  compatibility_report: examples/compatibility-report.md
+  scenario_suite: runbooks/simulation-scenarios.md
+  scenario_status: tests/scenarios/simulation-cases.md
+  automation_scripts:
+    - scripts/platform_baseline/collect.py
+    - scripts/templates/check.py
+    - scripts/db_health/collect.py
+    - scripts/compat/check.py
+    - scripts/backup/verify.py
+    - scripts/schemas/validate_artifacts.py
+  skill_entry_is_router: true
+  must_remain: ["native_skill_runtime: false", "ai_execution: not_enabled"]
 
 # 六态证据口径（唯一标准见 ENGINEERING_STANDARDS.md §1）
 evidence_statuses:
@@ -51,11 +83,12 @@ constraints:
 
 validation:
   status: knowledge_package_installed
-  verified_at: "2026-11-24"
-  audit_reports: 8
-  knowledge_package_structure: "PASS - validate/structure tests OK; 18 references + 11 runbooks"
-  install: "PASS - SHA256 verified, installed to .installed/1.0.0, read-back byte-identical"
+  verified_at: "2026-12-07"
+  audit_reports: 11
+  knowledge_package_structure: "PASS - v2.0.0 unified framework 21 checks FAIL=0; 23 references + 17 runbooks + 8 skills; governance templates + schemas + automation scripts"
+  install: "PASS - v2.0.0 local temp install + verify + uninstall read-back byte-identical; full-package SHA256 verified; history v1.0.0 at .installed/1.0.0"
   runtime_invocation: "NOT APPLICABLE - GDMP has no AI Skill runtime (ai_execution: not_enabled)"
+  scenarios: "10 simulation scenarios + 4 templates + GO/NO-GO; all scenario evidence NOT_TESTED (no production authorization)"
   remaining: "取得 GDMP 后台/宿主机授权后补充运行时功能核实与容量基线"
 
 fde_context:
@@ -132,6 +165,11 @@ compatibility_matrix:
     status: DOCUMENTED
     evidence: "same documented baseline; engineering standards and governance added"
     notes: "no AI execution capability added; runtime items still PENDING"
+  - skill_version: "2.0.0"
+    platform_coordinate: "commit 31e1f537 (2026-09-02)"
+    status: DOCUMENTED
+    evidence: "same documented baseline; v2 modules, schemas, scenarios and automation added"
+    notes: "MAJOR version due to structure change; no new product capability claimed; scenarios NOT_TESTED"
   - skill_version: "any"
     platform_coordinate: "other"
     status: PENDING

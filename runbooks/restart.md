@@ -4,7 +4,7 @@
 > 生产默认只读；重启属变更，须审批（`<审批单号>`）、先 dry-run、先备份配置与日志；DB 与应用回滚分开。证据状态：已验证 / 文档推导 / 待确认 / 不适用。
 
 ## 1 适用版本
-- 知识包 `gdmp-master 1.0.0`（VERSION/manifest，已验证）。
+- 知识包 `gdmp-master 2.0.0`（VERSION/manifest，已验证）。
 - 平台：观测 commit `31e1f537…`（2026-09-02）；具体版本号**待确认**。
 - 容器运行时：Linux 原生 Docker（技能默认宿主 `192.168.1.32`）；Windows `192.168.0.57` 为 Docker Desktop 4.68 / Engine 29.3.1（部署记录，已文档验证）。
 - 已验证镜像/容器：`gdmp-app` / `gdmp8081-app`（镜像 `gdmp-app-fixed:20261123`、`gdmp8081-app-fixed:20261123`）；DB `gdmp-db` / `gdmp5433-db`（`postgres:16.16-alpine`）。

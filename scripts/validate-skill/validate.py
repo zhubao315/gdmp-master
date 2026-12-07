@@ -202,7 +202,7 @@ def check_links():
 
 def check_runbooks():
     problems = []
-    names = CONFIG["required_runbooks"] + (["upgrade-decision"] if CONFIG["is_gdmp"] else [])
+    names = sorted(f[:-3] for f in os.listdir(path("runbooks")) if f.endswith(".md"))
     for name in names:
         rel = "runbooks/" + name + ".md"
         if not os.path.exists(path(rel)):

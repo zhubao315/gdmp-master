@@ -4,7 +4,7 @@
 > 生产默认只读；安装/初始化属变更，须审批（`<审批单号>`）、先 dry-run、先备份；数据库初始化与应用发布回滚分开制定。证据状态标注：已验证 / 文档推导 / 待确认 / 不适用。
 
 ## 1 适用版本
-- 知识包版本：`gdmp-master 1.0.0`（`VERSION` / `manifest.yaml`，已验证）。
+- 知识包版本：`gdmp-master 2.0.0`（`VERSION` / `manifest.yaml`，已验证）。
 - 目标平台：文档与 WAR 观测 commit `31e1f537…`（2026-09-02）；`manifest.yaml` 明确“未识别具体平台版本号，以 commit-hash 记录”→ **版本号待确认**。
 - 已验证介质：`/data/gdmp/AI_ROOT_20261117.war`（407MB）、`/data/gdmp/AI_ROOT_20260902.war`；另有 `Fonts.zip`、`postgres-latest.tar.gz`、`tomcat-9.0.118-jdk8-corretto.tar.gz`（部署记录，已验证存在）。
 - 技术栈（WAR 实测 + 部署记录，已验证）：Spring Boot 1.5.22、PostgreSQL 16.16、Tomcat 9 / JDK8 Corretto、Druid/Hazelcast/Quartz/ActiveMQ。

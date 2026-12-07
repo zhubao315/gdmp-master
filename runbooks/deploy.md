@@ -5,7 +5,7 @@
 > 安装基础环境（Docker/Portainer Agent/目录）见 `install.md`；本文件聚焦**多实例编排、对外映射与验收**。
 
 ## 1 适用版本
-- 知识包 `gdmp-master 1.0.0`（VERSION/manifest，已验证）。
+- 知识包 `gdmp-master 2.0.0`（VERSION/manifest，已验证）。
 - 平台版本：观测 commit `31e1f537…`（2026-09-02），具体版本号**待确认**（manifest 未识别版本号）。
 - 编排依据：`/oc/.opencode/skills/private-cloud-deploy/SKILL.md`“二、创建 Portainer stack（10 个实例）”“六、Nginx 反向代理”（文档推导，未现场核验→待确认）。
 - 镜像（技能已验证引用）：`tomcat:9.0.120-jdk8-corretto`、`postgres:latest`/`postgres:16.16-alpine`；Windows 记录镜像 `gdmp-app-fixed:20261123`。

@@ -6,7 +6,7 @@
 
 ## 1 适用版本
 
-- 知识包 `gdmp-master 1.1.0`（发布时以 VERSION/manifest 为准）；平台坐标以 commit-hash + 现场台账标识（当前观测 `31e1f537…`，2026-09-02）。
+- 知识包 `gdmp-master 2.0.0`（发布时以 VERSION/manifest 为准）；平台坐标以 commit-hash + 现场台账标识（当前观测 `31e1f537…`，2026-09-02）。
 - 适用：平台升级、WAR 替换、跨库迁移前的决策；不适用：知识包自身版本升级（按 `deploy/install.sh` 与 Release Notes）与 AI 执行（NOT_APPLICABLE）。
 
 ## 2 适用环境

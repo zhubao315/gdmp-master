@@ -1,5 +1,18 @@
 # Changelog
 
+## 2.0.0 (2026-12-07)
+
+- MAJOR：SKILL.md 收敛为路由入口（61 行）；新增 `skills/` 八张模块卡。
+- 八模块工程治理：Platform Architecture、Application Lifecycle、Designer & Component、Workflow Engineering、Data Engineering、Integration Engineering、Upgrade Compatibility、Backup & DR。
+- 四个关键模板：Application Inventory、Component Registry、Compatibility Matrix、Migration Safety Checklist + Change Record；变更管理八字段。
+- 新增 `schemas/`（九类产物契约）、`examples/`（脱敏报告/模板 + Compatibility Report + Backup & DR）。
+- 新增 runbook：`workflow-engineering`、`database-engineering`、`integration-recovery`、`simulation-scenarios`（10 场景五段式，全部 NOT_TESTED）、`backup-restore-drill`；`application-release-standard`、`component-lifecycle` references。
+- 新增 GDMP 完整架构报告 + 版本差异；`GdmpTableMigrate` / `relation already exists` / `value too long 128` 等已知现象保留证据。
+- 自动化检查脚本：`platform_baseline/collect.py`、`templates/check.py`、`db_health/collect.py`、`compat/check.py`、`backup/verify.py`、`schemas/validate_artifacts.py`。
+- 验证框架由 14 项扩展到 21 项；CI 增加硬性断言、模板、schema、场景、备份、兼容门禁。
+- 硬性保持 `native_skill_runtime: false`、`ai_execution: not_enabled`；新增 `releases/v1.1.0/` 归档。
+- 已知限制不变：无后台/SSH/DB 凭据；无源码；DB 恢复具体命令 PENDING；场景全部 NOT_TESTED。
+
 ## 1.1.0 (2026-12-07)
 
 - 新增 `ENGINEERING_STANDARDS.md`：六态证据账本、FDE 上下文、11 节 Runbook Schema、风险分类、人工审批、兼容性矩阵、验证框架、发布治理；硬性保持 `native_skill_runtime: false`、`ai_execution: not_enabled`。

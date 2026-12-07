@@ -4,7 +4,7 @@
 > 生产默认只读；发布属变更，须审批（`<审批单号>`）、先 dry-run、先备份；DB（pkg/data 导入）与应用发布回滚分开。证据状态：已验证 / 文档推导 / 待确认 / 不适用。
 
 ## 1 适用版本
-- 知识包 `gdmp-master 1.0.0`（VERSION/manifest，已验证）。
+- 知识包 `gdmp-master 2.0.0`（VERSION/manifest，已验证）。
 - 平台：观测 commit `31e1f537…`（2026-09-02）；具体版本号**待确认**。
 - 已知 WAR 介质（已验证本地存在）：`/data/gdmp/AI_ROOT_20261117.war`（407MB）、`/data/gdmp/AI_ROOT_20260902.war`；技能示例 `AI_ROOT_20260824.war`。
 - 前端与 jar 更新实测（2026-11-23，已验证）：`/oc/gdmp/build.zip`（136MB，`build/` 下 4935 文件）、`gdmp-module-new-page-element-1.1.0-SNAPSHOT.jar`；另 `gdmp-module-db-adapter-1.1.0-SNAPSHOT.jar`（介质清单）。

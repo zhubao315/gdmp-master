@@ -4,7 +4,7 @@
 > 生产默认只读；回滚属高风险变更，须审批（`<审批单号>`）、dry-run、**不可逆操作前先备份**；**数据库与应用回滚分开制定，不得默认互逆（R7）**。证据状态：已验证 / 文档推导 / 待确认 / 不适用。
 
 ## 1 适用版本
-- 知识包 `gdmp-master 1.0.0`（VERSION/manifest，已验证）。
+- 知识包 `gdmp-master 2.0.0`（VERSION/manifest，已验证）。
 - 平台：观测 commit `31e1f537…`（2026-09-02）；版本号**待确认**，回滚前后以 commit-hash + 台账标识。
 - 已验证回退资产（192.168.0.57 部署记录，2026-11-23）：镜像 `gdmp-app-fixed:20261123` / `gdmp8081-app-fixed:20261123`；DB 卷 `gdmp_pg2` / `gdmp_pg3`（记录明确“未改动”）；原始 MAC `ca:ad:cf:d3:27:93`。
 - 已验证介质：`/data/gdmp/AI_ROOT_20260902.war`、`/data/gdmp/AI_ROOT_20261117.war`；完整配置模板 `application-default.properties.bak`。

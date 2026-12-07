@@ -4,7 +4,7 @@
 > 生产默认只读；诊断命令以查询为主，任何修复须审批、dry-run、备份；DB 与应用回滚分开。证据状态：已验证 / 文档推导 / 待确认 / 不适用。
 
 ## 1 适用版本
-- 知识包 `gdmp-master 1.0.0`（VERSION/manifest，已验证）。
+- 知识包 `gdmp-master 2.0.0`（VERSION/manifest，已验证）。
 - 平台：观测 commit `31e1f537…`（2026-09-02）；具体版本号**待确认**。
 - 工作流相关栈（WAR 实测，已验证）：Quartz 2.3.2（调度）、ActiveMQ 5.16.8（JMS 命令/事件队列）、Hazelcast 3.12.13（集群）、Groovy 2.5.23（脚本）、nutz 1.r.69（DAO）。
 - 配置：`scheduler.properties`（Quartz）、`cluster.properties`（Hazelcast）、`application-default.properties` 中 `jms.*`（运维参考 config，已验证）。
