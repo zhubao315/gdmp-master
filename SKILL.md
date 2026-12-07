@@ -36,6 +36,8 @@ GDMP 平台的专业运维**知识包**：提供架构事实、资源评估方�
 ## 6. 工作流程
 
 评估 → `references/resource-assessment.md`；部署/发布 → `runbooks/install.md`、`deploy.md`、`application-publish.md`；故障 → `runbooks/troubleshooting`（在工作流/数据源/数据库 runbook 中）；升级 → `references/upgrade-guide.md`、`migration-guide.md` + `runbooks/upgrade.md`、`rollback.md`；备份 → `references/backup-restore.md`。
+- 应用治理 → `references/application-governance.md`（资产清单/依赖/健康度/发布风险/升级兼容报告/GO-NO-GO）+ `runbooks/upgrade-decision.md`。
+- 数据库变更 → `references/database-change-safety.md`；集成依赖 → `references/integration-engineering.md`。
 
 ## 7. Reference 加载规则
 
