@@ -1,5 +1,5 @@
 name: gdmp-master
-skill_version: 2.0.0
+skill_version: 2.1.0
 standards: ENGINEERING_STANDARDS.md
 skills_index: skills/
 schema: schemas/artifacts.schema.json
@@ -85,7 +85,7 @@ validation:
   status: knowledge_package_installed
   verified_at: "2026-12-07"
   audit_reports: 11
-  knowledge_package_structure: "PASS - v2.0.0 unified framework 21 checks FAIL=0; 23 references + 17 runbooks + 8 skills; governance templates + schemas + automation scripts"
+  knowledge_package_structure: "PASS - v2.0.0 unified framework 21 checks FAIL=0; 24 references + 18 runbooks + 8 skills; governance templates + schemas + automation scripts"
   install: "PASS - v2.0.0 local temp install + verify + uninstall read-back byte-identical; full-package SHA256 verified; history v1.0.0 at .installed/1.0.0"
   runtime_invocation: "NOT APPLICABLE - GDMP has no AI Skill runtime (ai_execution: not_enabled)"
   scenarios: "10 simulation scenarios + 4 templates + GO/NO-GO; all scenario evidence NOT_TESTED (no production authorization)"
@@ -170,6 +170,11 @@ compatibility_matrix:
     status: DOCUMENTED
     evidence: "same documented baseline; v2 modules, schemas, scenarios and automation added"
     notes: "MAJOR version due to structure change; no new product capability claimed; scenarios NOT_TESTED"
+  - skill_version: "2.1.0"
+    platform_coordinate: "commit 31e1f537 (2026-09-02)"
+    status: DOCUMENTED
+    evidence: "runbooks/secure-deploy-channel.md; references/container-naming.md (192.168.1.3 host + alpine target verified 2026-12-18)"
+    notes: "deploy-channel and IP-derived container naming increment; no product capability claimed; ai_execution remains not_enabled"
   - skill_version: "any"
     platform_coordinate: "other"
     status: PENDING

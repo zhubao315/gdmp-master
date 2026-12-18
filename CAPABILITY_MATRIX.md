@@ -7,8 +7,8 @@
 
 - **适用场景**：接手 GDMP 实例、升级前确认技术栈与服务边界。
 - **证据要求**：WAR jar 实测、配置必填项、HTTP 探测（VERIFIED/CODE_DERIVED）；运行时逐项（PENDING）；无后端源码（NOT_APPLICABLE 源码级审计）。
-- **参考资料**：`references/platform-architecture.md`、`references/deployment-architecture.md`、`references/services-and-dependencies.md`、`audit/gdmp-architecture.md`。
-- **标准 Runbook**：`runbooks/health-check.md`、`runbooks/deploy.md`。
+- **参考资料**：`references/platform-architecture.md`、`references/deployment-architecture.md`、`references/services-and-dependencies.md`、`references/container-naming.md`、`audit/gdmp-architecture.md`。
+- **标准 Runbook**：`runbooks/health-check.md`、`runbooks/deploy.md`、`runbooks/secure-deploy-channel.md`。
 - **风险门禁**：LOW（只读）；发现新依赖先更新 FDE。
 - **自动化测试**：栈/依赖引用一致性、无 AI 执行表述（静态）；现场核实 NOT_TESTED。
 - **验收条件**：架构图 + 服务清单 + 依赖边 + 证据状态齐全，且明确无 Skill Runtime。

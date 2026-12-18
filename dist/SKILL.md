@@ -17,7 +17,7 @@ GDMP 企业低代码平台工程治理知识体系。不只维护平台本身，
 
 ## 3. 触发条件
 
-GDMP / 无代码平台 / 设计器 / 组件 / 工作流 / 应用发布 / 数据源 / PostgreSQL / Tomcat / 部署 / 升级兼容性 / 备份 / 回滚 / 性能 / 治理 / 变更。
+GDMP / 无代码平台 / 设计器 / 组件 / 工作流 / 应用发布 / 数据源 / PostgreSQL / Tomcat / 部署 / 升级兼容性 / 备份 / 回滚 / 性能 / 治理 / 变更 / 受限 SSH 部署通道 / 容器命名 / 多服务器部署。
 
 ## 4. 工作原则
 
@@ -40,6 +40,8 @@ GDMP / 无代码平台 / 设计器 / 组件 / 工作流 / 应用发布 / 数据�
 | Integration Engineering | `skills/integration-engineering.md` | `references/integration-engineering.md` | `runbooks/workflow-diagnosis.md` |
 | Upgrade Compatibility | `skills/upgrade-compatibility.md` | `references/upgrade-guide.md`、`references/migration-guide.md`、`examples/compatibility-matrix.md` | `runbooks/upgrade.md`、`runbooks/upgrade-decision.md`、`runbooks/rollback.md` |
 | Backup & DR | `skills/backup-dr.md` | `references/backup-restore.md` | `runbooks/backup-restore-drill.md`、`runbooks/database-maintenance.md` |
+
+部署运维增补（无独立路由卡，按需加载）：`runbooks/secure-deploy-channel.md`（受限 SSH 强制命令通道：白名单动作、fail-closed、公钥引导/吊销、双审计）、`references/container-naming.md`（容器命名 `<宿主 IP 段><端口缩写>` 运行时派生，多宿主防冲突）。
 
 ## 6. 加载规则
 

@@ -5,7 +5,7 @@
 > 安装基础环境（Docker/Portainer Agent/目录）见 `install.md`；本文件聚焦**多实例编排、对外映射与验收**。
 
 ## 1 适用版本
-- 知识包 `gdmp-master 2.0.0`（VERSION/manifest，已验证）。
+- 知识包 `gdmp-master 2.1.0`（2.0.0 已验证基线 + 部署通道/命名增量；受限 SSH 通道见 `runbooks/secure-deploy-channel.md`，容器命名规则见 `references/container-naming.md`）。
 - 平台版本：观测 commit `31e1f537…`（2026-09-02），具体版本号**待确认**（manifest 未识别版本号）。
 - 编排依据：`/oc/.opencode/skills/private-cloud-deploy/SKILL.md`“二、创建 Portainer stack（10 个实例）”“六、Nginx 反向代理”（文档推导，未现场核验→待确认）。
 - 镜像（技能已验证引用）：`tomcat:9.0.120-jdk8-corretto`、`postgres:latest`/`postgres:16.16-alpine`；Windows 记录镜像 `gdmp-app-fixed:20261123`。
@@ -14,6 +14,7 @@
 ## 2 适用环境
 - Portainer（技能默认 `<PORTTAINER_IP>:8089` API，环境 `<ENV_ID>`；账号见交付文档），凭据从环境变量读取。
 - 10 对实例：i=0–9，`pg=5432+i`、`dk=3280+i`、`ap=8080+i`；stack 名 `{dk}-{pg}`；DB 宿主 `{pg}:5432`，app 宿主 `{ap}:8080`。
+  注：`3280+i` 即命名规则「`<宿主 IP 最后一段><端口缩写>`」在 192.168.1.32 上的应用（.32→3280）；通用化规则、运行时派生与多宿主防冲突论证见 `references/container-naming.md`。
 - MAC：技能模板 `fa:46:ea:d6:16:00`（用户指定，所有实例相同）；192.168.0.57 实测为 `ca:ad:cf:d3:27:93` → 两套宿主取值不同，按台账。
 - 对外映射：外网 `3280–3289` → `http://192.168.1.32:8080–8089/`（nginx `fwd.conf`，`## gdmp-common` 锚点前追加）。
 - 已知产品入口：`http://192.168.1.32:8080`（内网）、`http://219.142.87.231:3280`（外网），HTTP 200 已验证。

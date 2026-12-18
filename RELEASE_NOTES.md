@@ -1,4 +1,15 @@
-# Release Notes — gdmp-master 2.0.0
+# Release Notes — gdmp-master
+
+## 2.1.0 (2026-12-18)
+
+- 版本类型：MINOR（部署运维知识增量；不新增产品能力声明，AI 执行边界不变）。
+- 内容：受限 SSH 部署通道 runbook（`runbooks/secure-deploy-channel.md`）+ IP 派生容器命名规范（`references/container-naming.md`）；两者均基于 192.168.1.3 宿主与 alpine 目标的实测验证（VERIFIED），不含真实凭据。
+- 同步：`runbooks/deploy.md` 版本引用与命名规则注记、SKILL.md 触发/路由、CAPABILITY_MATRIX、manifest（版本矩阵 + 结构计数）、CHANGELOG。
+- 验证：统一验证框架 21 项 + CI 全套（见 `tests/VALIDATION_REPORT.md` 与 tag `skill-v2.1.0`）。
+
+---
+
+## 2.0.0 (2026-12-07)
 
 - 日期：2026-12-07
 - 版本类型：MAJOR（工程结构升级；不新增产品能力声明）

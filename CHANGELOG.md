@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.1.0 (2026-12-18)
+
+- 新增 `runbooks/secure-deploy-channel.md`：受限 SSH 强制命令部署通道模型——专用低权账号 + `from=` 网段限制 + no-pty/no-forwarding + 动作/实例白名单 + root 所有控制器 + fail-closed + 公钥引导/吊销 + 双审计；192.168.1.3 宿主与 alpine/busybox 目标实测（VERIFIED）。
+- 新增 `references/container-naming.md`：容器命名规范 `<宿主 IP 最后一段><端口缩写>`（运行时从本机 IP 派生，可信源链五级回退，派生失败 fail-closed），多宿主部署命名天然不冲突；含唯一性论证与 busybox 兼容记录。
+- `runbooks/deploy.md`：适用版本更新至 2.1.0；§2 补充命名规则通用化说明（192.168.1.32 的 `3280+i` 即该规则应用）。
+- SKILL.md：触发条件与路由注记补充部署通道/容器命名/多服务器部署；CAPABILITY_MATRIX Platform Architecture 模块同步两份新资产。
+- manifest：`compatibility_matrix` 增加 2.1.0 条目；知识包结构计数更新（24 references + 18 runbooks）。
+- 硬性边界不变：`native_skill_runtime: false`、`ai_execution: not_enabled`；新增内容不含任何真实凭据（全部占位符/环境变量）。
+
 ## 2.0.0 (2026-12-07)
 
 - MAJOR：SKILL.md 收敛为路由入口（61 行）；新增 `skills/` 八张模块卡。
