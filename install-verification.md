@@ -47,7 +47,20 @@ Skillshub（https://192.168.1.3:8060）`me` 私有库 + `me/assistant` 工作空
 `docker restart` 后 ~30s 恢复、数据完好。详见 `/data/gdmp/DEPLOY-192.168.1.3.md`。
 知识包中「GDMP 无原生 Skill 运行时」结论不受影响：本次是**平台侧**部署验证，非 GDMP 内 AI 能力。
 
+## v2.1.0 同步（2026-12-20）
+
+仓库 v2.1.0（`752e8e5`，tag `gdmp-skill-v2.1.0` 已推送）同步到 Skillshub 与全部工作空间副本：
+
+| 项 | 结果 | 证据 |
+|---|---|---|
+| 官方上传 | PASS | `skill_api.py upload` → `replaced:true`；读回 `content_matches_local:true`；canonical hash `sha256:d4b7093a92221b185d073457ee82065b91c7a2b9f867c1fb9d82e3d7a7ed396b` |
+| workspace `me/assistant` | PASS | `update-from-skillhub`（乐观锁 62dbd41a→d4b7093a）→ `action:updated`，前后哈希 MATCH:true |
+| workspace `me/ops-master-src` | PASS | 同上 62dbd41a→d4b7093a，MATCH:true；同工作区 `ai-agent-master` 一并 60357414(2.2.1)→7ba7ec44(2.3.1) |
+| ops-master agent 包 | PASS | `PUT /api/agenthub/private/{id}/package` 200（18721B）；描述更新为 2.3.1/2.1.0；OPS-GUIDE.md 版本表同步 |
+
+注：studio 沙箱仍只见单文件 SKILL.md（分发边界），G1–G3 类调用行为与 2.0.0 验证结论一致，未重跑（本次为内容同步，非行为验证）。
+
 ## 结论
 `gdmp-master` 作为版本化运维知识包已真实安装并通过结构与读回验证；AI 执行能力按事实标注为未启用。
 2026-12-17 补充：Skillshub 私有库/workspace 安装与 8060 平台侧调用（路由/评估/只读清单）全部 PASS；
-本机 GDMP 实例部署至可用（登录 + 管理控制台验证）。取得授权后补充运行时审计与场景测试。
+本机 GDMP 实例部署至可用（登录 + 管理控制台验证）。2026-12-20：v2.1.0 内容同步至私有库与全部工作空间副本。取得授权后补充运行时审计与场景测试。
